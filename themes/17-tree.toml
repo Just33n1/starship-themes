@@ -6,7 +6,7 @@ palette = 'tree'
 
 format = '''
 [ ](fg:leaf)$directory
-[├─ ](fg:bark)[ ](fg:peach)$git_branch[ ](fg:berry)$git_status[   ·   ](fg:dim)$nodejs[   ·   ](fg:dim)$python[   ·   ](fg:dim)[ ](fg:dim)$time
+[├─ ](fg:bark)[ ](fg:peach)$git_branch[ ](fg:berry)$git_status([   ·   ](fg:dim)$nodejs)([   ·   ](fg:dim)$python)[   ·   ](fg:dim)[ ](fg:dim)$time
 [╰─ ](fg:bark)[❯](bold fg:leaf) '''
 
 continuation_prompt = '[╰─ ](fg:bark)[❯](bold fg:leaf) '
