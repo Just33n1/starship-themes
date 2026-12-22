@@ -21,7 +21,7 @@ red = '#e06c75'
 emerald = '#6fbf9b'
 
 [directory]
-format = '$path'
+format = '[$path]($style)'
 style = 'bold fg:gold'
 truncation_length = 3
 truncate_to_repo = false
@@ -31,11 +31,11 @@ read_only = ' '
 read_only_style = 'fg:red'
 
 [git_branch]
-format = '$branch'
+format = '[$branch]($style)'
 style = 'fg:champagne'
 
 [git_status]
-format = '$all_status$ahead_behind'
+format = '[$all_status$ahead_behind]($style)'
 style = 'fg:red'
 ahead = '↑$count'
 behind = '↓$count'
@@ -49,15 +49,15 @@ conflicted = '='
 stashed = '≡'
 
 [nodejs]
-format = '$version'
+format = '[$version]($style)'
 style = 'fg:emerald'
 
 [python]
-format = '$version'
+format = '[$version]($style)'
 style = 'fg:ash'
 
 [time]
-format = '$time'
+format = '[$time]($style)'
 style = 'fg:ash'
 time_format = '%H:%M'
 disabled = false

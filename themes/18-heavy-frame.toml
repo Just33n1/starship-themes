@@ -1,0 +1,77 @@
+"$schema" = 'https://starship.rs/config-schema.json'
+add_newline = false
+palette = 'hazard'
+
+# 18 — Heavy Frame: thick box-drawing rail on the left, hazard yellow + cyan
+
+format = '''
+[┏━ ](fg:hazard bold)[ ](fg:cyan)$username
+[┃  ](fg:hazard bold)[ ](fg:cyan)$directory[   ](fg:dim)[ ](fg:cyan)$git_branch[ ](fg:berry)$git_status
+[┗━ ](fg:hazard bold)$nodejs[  ](fg:dim)$python[   ](fg:dim)[ ](fg:cyan)$time[  ](fg:dim)[❯](bold fg:hazard) '''
+
+continuation_prompt = '[┗━ ](fg:hazard bold)[❯](bold fg:hazard) '
+
+[palettes.hazard]
+ink = '#0e0e10'
+hazard = '#f4e04d'
+cyan = '#4de1ff'
+text = '#f0f0f0'
+orange = '#ff9f43'
+berry = '#ff5c5c'
+dim = '#6b7280'
+
+[username]
+format = '[$user]($style)'
+style_user = 'bold fg:text'
+style_root = 'bold fg:orange'
+show_always = true
+
+[directory]
+format = '[$path]($style)'
+style = 'bold fg:text'
+truncation_length = 3
+truncate_to_repo = false
+truncation_symbol = '…/'
+home_symbol = '~'
+read_only = ' '
+read_only_style = 'fg:berry'
+
+[git_branch]
+format = '[$branch]($style)'
+style = 'bold fg:orange'
+
+[git_status]
+format = '[$all_status$ahead_behind]($style)'
+style = 'fg:berry'
+ahead = '↑$count'
+behind = '↓$count'
+diverged = '↕↑$ahead_count↓$behind_count'
+untracked = '?'
+modified = '!'
+staged = '+'
+renamed = '»'
+deleted = '✘'
+conflicted = '='
+stashed = '≡'
+
+[nodejs]
+format = '[ $version]($style)'
+style = 'fg:text'
+
+[python]
+format = '[ $version]($style)'
+style = 'fg:text'
+
+[time]
+format = '[$time]($style)'
+style = 'fg:dim'
+time_format = '%H:%M'
+disabled = false
+
+[character]
+success_symbol = '[❯](bold fg:hazard)'
+error_symbol = '[❯](bold fg:berry)'
+vimcmd_symbol = '[❮](bold fg:cyan)'
+vimcmd_replace_one_symbol = '[❮](bold fg:hazard)'
+vimcmd_replace_symbol = '[❮](bold fg:hazard)'
+vimcmd_visual_symbol = '[❮](bold fg:berry)'

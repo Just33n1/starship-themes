@@ -19,19 +19,19 @@ dim = '#0b6b45'
 amber = '#c8ff4d'
 
 [username]
-format = '$user'
+format = '[$user]($style)'
 style_user = 'bold fg:bright'
 style_root = 'bold fg:bright'
 show_always = true
 
 [hostname]
-format = '$hostname'
+format = '[$hostname]($style)'
 style = 'fg:green'
 ssh_only = false
 trim_at = 's-MacBook'
 
 [directory]
-format = '$path'
+format = '[$path]($style)'
 style = 'bold fg:bright'
 truncation_length = 3
 truncate_to_repo = false
@@ -41,11 +41,11 @@ read_only = ' '
 read_only_style = 'fg:amber'
 
 [git_branch]
-format = 'git:$branch'
+format = '[git:$branch]($style)'
 style = 'fg:green'
 
 [git_status]
-format = '$all_status$ahead_behind '
+format = '[$all_status$ahead_behind ]($style)'
 style = 'fg:amber'
 ahead = '↑$count'
 behind = '↓$count'
@@ -59,15 +59,15 @@ conflicted = '='
 stashed = '≡'
 
 [nodejs]
-format = 'node $version'
+format = '[node $version]($style)'
 style = 'fg:mid'
 
 [python]
-format = 'py $version'
+format = '[py $version]($style)'
 style = 'fg:mid'
 
 [time]
-format = '$time'
+format = '[$time]($style)'
 style = 'fg:green'
 time_format = '%H:%M'
 disabled = false

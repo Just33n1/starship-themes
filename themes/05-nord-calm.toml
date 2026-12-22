@@ -26,7 +26,7 @@ orange = '#d08770'
 purple = '#b48ead'
 
 [directory]
-format = '$path'
+format = '[$path]($style)'
 style = 'bold fg:snow'
 truncation_length = 3
 truncate_to_repo = false
@@ -36,11 +36,11 @@ read_only = ' '
 read_only_style = 'fg:red'
 
 [git_branch]
-format = ' $branch'
+format = '[ $branch]($style)'
 style = 'fg:frost'
 
 [git_status]
-format = ' $all_status$ahead_behind'
+format = '[ $all_status$ahead_behind]($style)'
 style = 'fg:red'
 ahead = '↑$count'
 behind = '↓$count'
@@ -54,15 +54,15 @@ conflicted = '='
 stashed = '≡'
 
 [nodejs]
-format = '$version'
+format = '[$version]($style)'
 style = 'fg:green'
 
 [python]
-format = '$version'
+format = '[$version]($style)'
 style = 'fg:yellow'
 
 [time]
-format = '$time'
+format = '[$time]($style)'
 style = 'fg:subtle'
 time_format = '%H:%M'
 disabled = false

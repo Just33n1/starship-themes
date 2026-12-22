@@ -1,0 +1,70 @@
+"$schema" = 'https://starship.rs/config-schema.json'
+add_newline = false
+palette = 'editorial'
+
+# 14 — Editorial: typographic, underline text pieces, no icons, editorial palette
+
+format = '''
+$directory[   ](fg:dim)$git_branch[  ](fg:coral)$git_status
+$nodejs[  ·  ](fg:dim)$python[  ·  ](fg:dim)$time[   ](fg:dim)[❯](bold underline fg:teal) '''
+
+continuation_prompt = '[❯](bold underline fg:teal) '
+
+[palettes.editorial]
+ink = '#121212'
+ivory = '#f5f1e8'
+coral = '#ff6b5e'
+teal = '#2ec4b6'
+subtle = '#a8a29e'
+dim = '#57534e'
+gold = '#e9c46a'
+
+[directory]
+format = '[ $path]($style)'
+style = 'bold underline fg:ivory'
+truncation_length = 3
+truncate_to_repo = false
+truncation_symbol = '…/'
+home_symbol = '~'
+read_only = ' '
+read_only_style = 'bold underline fg:coral'
+
+[git_branch]
+format = '[ $branch]($style)'
+style = 'bold underline fg:coral'
+
+[git_status]
+format = '[$all_status$ahead_behind]($style)'
+style = 'underline fg:coral'
+ahead = '↑$count'
+behind = '↓$count'
+diverged = '↕↑$ahead_count↓$behind_count'
+untracked = '?'
+modified = '!'
+staged = '+'
+renamed = '»'
+deleted = '✘'
+conflicted = '='
+stashed = '≡'
+
+[nodejs]
+format = '[ $version]($style)'
+style = 'underline fg:subtle'
+
+[python]
+format = '[ $version]($style)'
+style = 'underline fg:subtle'
+
+[time]
+format = '[ $time]($style)'
+style = 'underline fg:subtle'
+time_format = '%H:%M'
+disabled = false
+
+[character]
+success_symbol = '[❯](bold underline fg:teal)'
+error_symbol = '[❯](bold underline fg:coral)'
+vimcmd_symbol = '[❮](bold underline fg:gold)'
+vimcmd_replace_one_symbol = '[❮](bold underline fg:gold)'
+vimcmd_replace_symbol = '[❮](bold underline fg:gold)'
+vimcmd_visual_symbol = '[❮](bold underline fg:coral)'

@@ -21,7 +21,8 @@ text = '#d9d9d9'
 
 [username]
 format = '[$user]($style)'
-style = 'bold fg:amber'
+style_user = 'bold fg:amber'
+style_root = 'bold fg:amber'
 show_always = true
 
 [hostname]
@@ -41,7 +42,7 @@ read_only = ' '
 read_only_style = 'fg:red'
 
 [git_branch]
-format = '($branch)'
+format = '[($branch)]($style)'
 style = 'fg:red'
 symbol = ''
 

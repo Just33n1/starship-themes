@@ -25,7 +25,7 @@ foam = '#9ccfd8'
 iris = '#c4a7e7'
 
 [directory]
-format = '$path'
+format = '[$path]($style)'
 style = 'bold fg:rose'
 truncation_length = 3
 truncate_to_repo = false
@@ -35,11 +35,11 @@ read_only = ' '
 read_only_style = 'fg:love'
 
 [git_branch]
-format = '$branch'
+format = '[$branch]($style)'
 style = 'bold fg:gold'
 
 [git_status]
-format = '$all_status$ahead_behind'
+format = '[$all_status$ahead_behind]($style)'
 style = 'fg:love'
 ahead = '↑$count'
 behind = '↓$count'
@@ -53,15 +53,15 @@ conflicted = '='
 stashed = '≡'
 
 [nodejs]
-format = '$version'
+format = '[$version]($style)'
 style = 'fg:foam'
 
 [python]
-format = '$version'
+format = '[$version]($style)'
 style = 'fg:foam'
 
 [time]
-format = '$time'
+format = '[$time]($style)'
 style = 'fg:subtle'
 time_format = '%H:%M'
 disabled = false

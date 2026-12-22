@@ -1,0 +1,89 @@
+"$schema" = 'https://starship.rs/config-schema.json'
+add_newline = false
+palette = 'statusbar'
+
+# 12 — Statusline: tmux-style solid bar on top, bare prompt underneath
+
+format = '''
+$os$username$directory$fill$git_branch$git_status$nodejs$python$time
+$character '''
+
+continuation_prompt = '[❯](bold fg:amber) '
+
+[palettes.statusbar]
+ink = '#0b1320'
+amber = '#f5b942'
+slate = '#1b2a41'
+text = '#e6f1ff'
+teal = '#5eead4'
+gold = '#facc15'
+rose = '#ff6b6b'
+dim = '#64748b'
+
+[fill]
+symbol = ' '
+style = 'bg:slate'
+
+[os]
+format = '[  ]($style)'
+style = 'fg:ink bg:amber bold'
+disabled = false
+
+[os.symbols]
+Macos = ''
+
+[username]
+format = '[$user ]($style)'
+style_user = 'fg:ink bg:amber bold'
+style_root = 'fg:ink bg:amber bold'
+show_always = true
+
+[directory]
+format = '[ $path ]($style)'
+style = 'fg:ink bg:amber bold'
+truncation_length = 3
+truncate_to_repo = false
+truncation_symbol = '…/'
+home_symbol = '~'
+read_only = ' '
+read_only_style = 'fg:rose bg:amber bold'
+
+[git_branch]
+format = '[  $branch ]($style)'
+style = 'fg:text bg:slate bold'
+
+[git_status]
+format = '[$all_status$ahead_behind ]($style)'
+style = 'fg:rose bg:slate bold'
+ahead = '↑$count '
+behind = '↓$count '
+diverged = '↕↑$ahead_count↓$behind_count '
+untracked = '?'
+modified = '!'
+staged = '+'
+renamed = '»'
+deleted = '✘'
+conflicted = '='
+stashed = '≡'
+
+[nodejs]
+format = '[  $version ]($style)'
+style = 'fg:teal bg:slate bold'
+
+[python]
+format = '[  $version ]($style)'
+style = 'fg:gold bg:slate bold'
+
+[time]
+format = '[  $time ]($style)'
+style = 'fg:text bg:slate bold'
+time_format = '%H:%M'
+disabled = false
+
+[character]
+success_symbol = '[❯](bold fg:amber)'
+error_symbol = '[❯](bold fg:rose)'
+vimcmd_symbol = '[❮](bold fg:teal)'
+vimcmd_replace_one_symbol = '[❮](bold fg:gold)'
+vimcmd_replace_symbol = '[❮](bold fg:gold)'
+vimcmd_visual_symbol = '[❮](bold fg:rose)'

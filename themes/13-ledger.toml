@@ -1,0 +1,72 @@
+"$schema" = 'https://starship.rs/config-schema.json'
+add_newline = false
+palette = 'ledger'
+
+# 13 — Ledger: four-line key/value report, labels in the left column
+
+format = '''
+[DIR  ](fg:violet bold)$directory
+[GIT  ](fg:violet bold)[ ](fg:rose)$git_branch[ ](fg:rose)$git_status
+[ENV  ](fg:violet bold)$nodejs[ · ](fg:dim)$python[ · ](fg:dim)[ ](fg:dim)$time
+[❯](bold fg:lime) '''
+
+continuation_prompt = '[❯](bold fg:lime) '
+
+[palettes.ledger]
+ink = '#10141a'
+violet = '#c7a2ff'
+ivory = '#f4efe6'
+lime = '#b8e986'
+rose = '#ff7b8a'
+cyan = '#7dd3fc'
+dim = '#667085'
+
+[directory]
+format = '[$path]($style)'
+style = 'bold fg:ivory'
+truncation_length = 3
+truncate_to_repo = false
+truncation_symbol = '…/'
+home_symbol = '~'
+read_only = ' '
+read_only_style = 'fg:rose'
+
+[git_branch]
+format = '[$branch]($style)'
+style = 'fg:lime'
+
+[git_status]
+format = '[$all_status$ahead_behind]($style)'
+style = 'fg:rose'
+ahead = '↑$count'
+behind = '↓$count'
+diverged = '↕↑$ahead_count↓$behind_count'
+untracked = '?'
+modified = '!'
+staged = '+'
+renamed = '»'
+deleted = '✘'
+conflicted = '='
+stashed = '≡'
+
+[nodejs]
+format = '[ $version]($style)'
+style = 'fg:lime'
+
+[python]
+format = '[ $version]($style)'
+style = 'fg:cyan'
+
+[time]
+format = '[$time]($style)'
+style = 'fg:ivory'
+time_format = '%H:%M'
+disabled = false
+
+[character]
+success_symbol = '[❯](bold fg:lime)'
+error_symbol = '[❯](bold fg:rose)'
+vimcmd_symbol = '[❮](bold fg:violet)'
+vimcmd_replace_one_symbol = '[❮](bold fg:ivory)'
+vimcmd_replace_symbol = '[❮](bold fg:ivory)'
+vimcmd_visual_symbol = '[❮](bold fg:rose)'

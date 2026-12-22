@@ -1,0 +1,73 @@
+"$schema" = 'https://starship.rs/config-schema.json'
+add_newline = false
+palette = 'tree'
+
+# 17 — Tree: hierarchical three-line layout with box-drawing branches
+
+format = '''
+[ ](fg:leaf)$directory
+[├─ ](fg:bark)[ ](fg:peach)$git_branch[ ](fg:berry)$git_status[   ·   ](fg:dim)$nodejs[   ·   ](fg:dim)$python[   ·   ](fg:dim)[ ](fg:dim)$time
+[╰─ ](fg:bark)[❯](bold fg:leaf) '''
+
+continuation_prompt = '[╰─ ](fg:bark)[❯](bold fg:leaf) '
+
+[palettes.tree]
+ink = '#0d1410'
+leaf = '#b7e4c7'
+pine = '#95d5b2'
+bark = '#52796f'
+peach = '#ffb38a'
+berry = '#ff6b81'
+sky = '#8ecae6'
+cream = '#fefae0'
+dim = '#6c8b7d'
+
+[directory]
+format = '[$path]($style)'
+style = 'bold fg:leaf'
+truncation_length = 3
+truncate_to_repo = false
+truncation_symbol = '…/'
+home_symbol = '~'
+read_only = ' '
+read_only_style = 'fg:berry'
+
+[git_branch]
+format = '[$branch]($style)'
+style = 'fg:peach'
+
+[git_status]
+format = '[$all_status$ahead_behind]($style)'
+style = 'fg:berry'
+ahead = '↑$count'
+behind = '↓$count'
+diverged = '↕↑$ahead_count↓$behind_count'
+untracked = '?'
+modified = '!'
+staged = '+'
+renamed = '»'
+deleted = '✘'
+conflicted = '='
+stashed = '≡'
+
+[nodejs]
+format = '[ $version]($style)'
+style = 'fg:sky'
+
+[python]
+format = '[ $version]($style)'
+style = 'fg:cream'
+
+[time]
+format = '[$time]($style)'
+style = 'fg:dim'
+time_format = '%H:%M'
+disabled = false
+
+[character]
+success_symbol = '[❯](bold fg:leaf)'
+error_symbol = '[❯](bold fg:berry)'
+vimcmd_symbol = '[❮](bold fg:pine)'
+vimcmd_replace_one_symbol = '[❮](bold fg:peach)'
+vimcmd_replace_symbol = '[❮](bold fg:peach)'
+vimcmd_visual_symbol = '[❮](bold fg:berry)'

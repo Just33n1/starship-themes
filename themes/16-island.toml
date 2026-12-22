@@ -1,0 +1,72 @@
+"$schema" = 'https://starship.rs/config-schema.json'
+add_newline = false
+palette = 'island'
+
+# 16 — Island: centered lavender capsule on top, quiet metadata line below
+
+format = '''
+$fill[](fg:mauve)[  ](fg:ink bg:mauve bold)$directory[  ·  ](fg:ink bg:mauve bold)[ ](fg:ink bg:mauve bold)$git_branch[ ](fg:ink bg:mauve bold)$git_status[](fg:mauve)$fill
+[❯](bold fg:mauve)[  ](fg:dim)$nodejs[   ](fg:dim)$python[   ](fg:dim)[ ](fg:dim)$time '''
+
+continuation_prompt = '[❯](bold fg:mauve) '
+
+[fill]
+symbol = ' '
+
+[palettes.island]
+ink = '#221c2e'
+mauve = '#b9a7d9'
+cream = '#fff4e6'
+sage = '#9ec9a8'
+clay = '#e8a598'
+dim = '#786f8f'
+
+[directory]
+format = '[$path]($style)'
+style = 'fg:ink bg:mauve bold'
+truncation_length = 3
+truncate_to_repo = false
+truncation_symbol = '…/'
+home_symbol = '~'
+read_only = ' '
+read_only_style = 'fg:ink bg:mauve bold'
+
+[git_branch]
+format = '[$branch]($style)'
+style = 'fg:ink bg:mauve bold'
+
+[git_status]
+format = '[($all_status$ahead_behind )]($style)'
+style = 'fg:ink bg:mauve bold'
+ahead = '↑$count '
+behind = '↓$count '
+diverged = '↕↑$ahead_count↓$behind_count '
+untracked = '?'
+modified = '!'
+staged = '+'
+renamed = '»'
+deleted = '✘'
+conflicted = '='
+stashed = '≡'
+
+[nodejs]
+format = '[ $version]($style)'
+style = 'fg:sage'
+
+[python]
+format = '[ $version]($style)'
+style = 'fg:clay'
+
+[time]
+format = '[$time]($style)'
+style = 'fg:dim'
+time_format = '%H:%M'
+disabled = false
+
+[character]
+success_symbol = '[❯](bold fg:mauve)'
+error_symbol = '[❯](bold fg:clay)'
+vimcmd_symbol = '[❮](bold fg:sage)'
+vimcmd_replace_one_symbol = '[❮](bold fg:cream)'
+vimcmd_replace_symbol = '[❮](bold fg:cream)'
+vimcmd_visual_symbol = '[❮](bold fg:clay)'

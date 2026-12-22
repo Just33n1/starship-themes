@@ -21,7 +21,7 @@ peach = '#ffd6a5'
 lemon = '#fff3b0'
 
 [directory]
-format = '$path '
+format = '[$path ]($style)'
 style = 'fg:ink bg:lilac bold'
 truncation_length = 3
 truncate_to_repo = false
@@ -31,11 +31,11 @@ read_only = ' '
 read_only_style = 'fg:ink bg:lilac bold'
 
 [git_branch]
-format = '$branch '
+format = '[$branch ]($style)'
 style = 'fg:ink bg:mint bold'
 
 [git_status]
-format = '$all_status$ahead_behind '
+format = '[$all_status$ahead_behind ]($style)'
 style = 'fg:ink bg:mint bold'
 ahead = '↑$count'
 behind = '↓$count'
@@ -49,15 +49,15 @@ conflicted = '='
 stashed = '≡'
 
 [nodejs]
-format = '$version '
+format = '[$version ]($style)'
 style = 'fg:ink bg:peach bold'
 
 [python]
-format = '$version '
+format = '[$version ]($style)'
 style = 'fg:ink bg:lemon bold'
 
 [time]
-format = '$time '
+format = '[$time ]($style)'
 style = 'fg:ink bg:sky bold'
 time_format = '%H:%M'
 disabled = false

@@ -1,0 +1,71 @@
+"$schema" = 'https://starship.rs/config-schema.json'
+add_newline = false
+palette = 'bbs'
+
+# 15 — BBS Terminal: pure ASCII box, three lines, no Nerd icons
+
+format = '''
+[+--< ](fg:cyan bold)$directory[ >--< ](fg:cyan bold)[git:](fg:dim)$git_branch[ ](fg:dim)$git_status[ >](fg:cyan bold)
+[|  node ](fg:cyan)$nodejs[  |  python ](fg:cyan)$python[  |  ](fg:cyan)$time
+[+==](fg:cyan bold)[>](bold fg:yellow) '''
+
+continuation_prompt = '[>](bold fg:yellow) '
+
+[palettes.bbs]
+ink = '#020617'
+cyan = '#34d5ff'
+yellow = '#ffe066'
+lime = '#7dfa8f'
+pink = '#ff5fa2'
+white = '#f2f2f2'
+dim = '#5b7a99'
+
+[directory]
+format = '[$path]($style)'
+style = 'bold fg:yellow'
+truncation_length = 3
+truncate_to_repo = false
+truncation_symbol = '.../'
+home_symbol = '~'
+read_only = ' [RO]'
+read_only_style = 'bold fg:pink'
+
+[git_branch]
+format = '[$branch]($style)'
+style = 'fg:lime'
+
+[git_status]
+format = '[$all_status$ahead_behind]($style)'
+style = 'fg:pink'
+ahead = '^$count'
+behind = 'v$count'
+diverged = '^$ahead_count v$behind_count'
+untracked = '?'
+modified = '!'
+staged = '+'
+renamed = '>'
+deleted = 'x'
+conflicted = '='
+stashed = '~'
+
+[nodejs]
+format = '[$version]($style)'
+style = 'fg:white'
+
+[python]
+format = '[$version]($style)'
+style = 'fg:white'
+
+[time]
+format = '[$time]($style)'
+style = 'fg:dim'
+time_format = '%H:%M'
+disabled = false
+
+[character]
+success_symbol = '[>](bold fg:yellow)'
+error_symbol = '[>](bold fg:pink)'
+vimcmd_symbol = '[>](bold fg:cyan)'
+vimcmd_replace_one_symbol = '[>](bold fg:yellow)'
+vimcmd_replace_symbol = '[>](bold fg:yellow)'
+vimcmd_visual_symbol = '[>](bold fg:pink)'
