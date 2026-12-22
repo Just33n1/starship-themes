@@ -1,0 +1,80 @@
+"$schema" = 'https://starship.rs/config-schema.json'
+add_newline = false
+palette = 'aurora'
+
+# 02 — Powerline Aurora: classic arrow segments, sky → slate → steel
+
+format = '''
+$os[](fg:slate bg:sky)$directory[](fg:sky bg:slate)$git_branch$git_status$nodejs$python[](fg:slate bg:steel)$time[](fg:steel)
+$character'''
+
+continuation_prompt = '[ ](fg:sky)[❯](bold fg:sky) '
+
+[palettes.aurora]
+ink = '#0b1220'
+slate = '#1e293b'
+steel = '#334155'
+sky = '#7dd3fc'
+mint = '#86efac'
+gold = '#fbbf24'
+rose = '#fb7185'
+text = '#e2e8f0'
+dim = '#64748b'
+
+[os]
+format = '[  ]($style)'
+style = 'fg:sky bg:slate bold'
+disabled = false
+
+[os.symbols]
+Macos = ''
+
+[directory]
+format = '[  $path ]($style)'
+style = 'fg:ink bg:sky bold'
+truncation_length = 3
+truncate_to_repo = false
+truncation_symbol = '…/'
+home_symbol = '~'
+read_only = ' '
+read_only_style = 'fg:rose bg:sky bold'
+
+[git_branch]
+format = '[  $branch ]($style)'
+style = 'fg:gold bg:slate bold'
+
+[git_status]
+format = '[$all_status$ahead_behind ]($style)'
+style = 'fg:rose bg:slate bold'
+ahead = '↑$count '
+behind = '↓$count '
+diverged = '↕↑$ahead_count↓$behind_count '
+untracked = '?'
+modified = '!'
+staged = '+'
+renamed = '»'
+deleted = '✘'
+conflicted = '='
+stashed = '≡'
+
+[nodejs]
+format = '[  $version ]($style)'
+style = 'fg:sky bg:slate bold'
+
+[python]
+format = '[  $version ]($style)'
+style = 'fg:mint bg:slate bold'
+
+[time]
+format = '[  $time ]($style)'
+style = 'fg:text bg:steel bold'
+time_format = '%H:%M'
+disabled = false
+
+[character]
+success_symbol = '[❯](bold fg:sky)'
+error_symbol = '[❯](bold fg:rose)'
+vimcmd_symbol = '[❮](bold fg:mint)'
+vimcmd_replace_one_symbol = '[❮](bold fg:gold)'
+vimcmd_replace_symbol = '[❮](bold fg:gold)'
+vimcmd_visual_symbol = '[❮](bold fg:rose)'

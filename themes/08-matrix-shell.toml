@@ -1,0 +1,81 @@
+"$schema" = 'https://starship.rs/config-schema.json'
+add_newline = false
+palette = 'matrix'
+
+# 08 — Matrix Shell: monochrome green phosphor ASCII terminal
+
+format = '''
+$username[@](fg:green)$hostname[:](fg:green)$directory
+[└─](fg:dim)[λ](bold fg:bright) $git_branch $git_status$nodejs $python $time'''
+
+continuation_prompt = '[└─](fg:dim)[λ](bold fg:bright) '
+
+[palettes.matrix]
+ink = '#020a06'
+bright = '#00ff9c'
+green = '#00c97b'
+mid = '#009e60'
+dim = '#0b6b45'
+amber = '#c8ff4d'
+
+[username]
+format = '$user'
+style_user = 'bold fg:bright'
+style_root = 'bold fg:bright'
+show_always = true
+
+[hostname]
+format = '$hostname'
+style = 'fg:green'
+ssh_only = false
+trim_at = 's-MacBook'
+
+[directory]
+format = '$path'
+style = 'bold fg:bright'
+truncation_length = 3
+truncate_to_repo = false
+truncation_symbol = '…/'
+home_symbol = '~'
+read_only = ' '
+read_only_style = 'fg:amber'
+
+[git_branch]
+format = 'git:$branch'
+style = 'fg:green'
+
+[git_status]
+format = '$all_status$ahead_behind '
+style = 'fg:amber'
+ahead = '↑$count'
+behind = '↓$count'
+diverged = '↕↑$ahead_count↓$behind_count'
+untracked = '?'
+modified = '!'
+staged = '+'
+renamed = '»'
+deleted = '✘'
+conflicted = '='
+stashed = '≡'
+
+[nodejs]
+format = 'node $version'
+style = 'fg:mid'
+
+[python]
+format = 'py $version'
+style = 'fg:mid'
+
+[time]
+format = '$time'
+style = 'fg:green'
+time_format = '%H:%M'
+disabled = false
+
+[character]
+success_symbol = '[λ](bold fg:amber)'
+error_symbol = '[λ](bold fg:bright)'
+vimcmd_symbol = '[λ](bold fg:green)'
+vimcmd_replace_one_symbol = '[λ](bold fg:amber)'
+vimcmd_replace_symbol = '[λ](bold fg:amber)'
+vimcmd_visual_symbol = '[λ](bold fg:bright)'

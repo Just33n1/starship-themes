@@ -1,0 +1,75 @@
+"$schema" = 'https://starship.rs/config-schema.json'
+add_newline = false
+palette = 'tokyo'
+
+# 04 — Tokyo Neon: framed two-line with purple / cyan / pink accents
+
+format = '''
+[╭─ ](fg:dim)[ ](fg:cyan)$directory[  ── ](fg:dim)[ ](fg:purple)$git_branch[ ](fg:pink)$git_status[  ](fg:dim)
+[╰─ ](fg:dim)[ ](fg:green)$nodejs[  ](fg:dim)[ ](fg:cyan)$python[  ── ](fg:dim)[ ](fg:dim)$time[  ](fg:dim)[❯](bold fg:pink) '''
+
+continuation_prompt = '[╰─ ](fg:dim)[❯](bold fg:pink) '
+
+[palettes.tokyo]
+ink = '#11111b'
+panel = '#1a1b26'
+overlay = '#292e42'
+purple = '#bb9af7'
+cyan = '#7dcfff'
+blue = '#7aa2f7'
+pink = '#ff79c6'
+green = '#9ece6a'
+red = '#f7768e'
+yellow = '#e0af68'
+text = '#c0caf5'
+dim = '#565f89'
+
+[directory]
+format = '$path'
+style = 'bold fg:cyan'
+truncation_length = 3
+truncate_to_repo = false
+truncation_symbol = '…/'
+home_symbol = '~'
+read_only = ' '
+read_only_style = 'fg:pink'
+
+[git_branch]
+format = '$branch'
+style = 'bold fg:purple'
+
+[git_status]
+format = '$all_status$ahead_behind'
+style = 'fg:pink'
+ahead = '↑$count'
+behind = '↓$count'
+diverged = '↕↑$ahead_count↓$behind_count'
+untracked = '?'
+modified = '!'
+staged = '+'
+renamed = '»'
+deleted = '✘'
+conflicted = '='
+stashed = '≡'
+
+[nodejs]
+format = '$version'
+style = 'fg:green'
+
+[python]
+format = '$version'
+style = 'fg:cyan'
+
+[time]
+format = '$time'
+style = 'fg:dim'
+time_format = '%H:%M'
+disabled = false
+
+[character]
+success_symbol = '[❯](bold fg:pink)'
+error_symbol = '[❯](bold fg:red)'
+vimcmd_symbol = '[❮](bold fg:purple)'
+vimcmd_replace_one_symbol = '[❮](bold fg:yellow)'
+vimcmd_replace_symbol = '[❮](bold fg:yellow)'
+vimcmd_visual_symbol = '[❮](bold fg:red)'

@@ -1,0 +1,74 @@
+"$schema" = 'https://starship.rs/config-schema.json'
+add_newline = false
+palette = 'candy'
+
+# 09 — Candy Cloud: pastel rounded pills with right-aligned fill
+
+format = '''
+[☁  ](fg:pink)[](fg:lilac)[  ](fg:ink bg:lilac bold)$directory[](fg:lilac)$fill[](fg:sky)[  ](fg:ink bg:sky bold)$time[](fg:sky)
+[](fg:mint)[  ](fg:ink bg:mint bold)$git_branch$git_status[](fg:mint)$fill[](fg:peach)[  ](fg:ink bg:peach bold)$nodejs[](fg:peach)[ ](fg:ink)[](fg:lemon)[  ](fg:ink bg:lemon bold)$python[](fg:lemon)[ ](fg:pink)[ ❯ ](bold fg:ink bg:pink)[](fg:pink) '''
+
+continuation_prompt = '[](fg:pink)[❯](bold fg:ink bg:pink)[](fg:pink) '
+
+[palettes.candy]
+ink = '#2b2233'
+bg = '#1a1625'
+pink = '#ff8fab'
+lilac = '#c8b6ff'
+mint = '#a8e6cf'
+sky = '#9ad7ff'
+peach = '#ffd6a5'
+lemon = '#fff3b0'
+
+[directory]
+format = '$path '
+style = 'fg:ink bg:lilac bold'
+truncation_length = 3
+truncate_to_repo = false
+truncation_symbol = '…/'
+home_symbol = '~'
+read_only = ' '
+read_only_style = 'fg:ink bg:lilac bold'
+
+[git_branch]
+format = '$branch '
+style = 'fg:ink bg:mint bold'
+
+[git_status]
+format = '$all_status$ahead_behind '
+style = 'fg:ink bg:mint bold'
+ahead = '↑$count'
+behind = '↓$count'
+diverged = '↕↑$ahead_count↓$behind_count'
+untracked = '?'
+modified = '!'
+staged = '+'
+renamed = '»'
+deleted = '✘'
+conflicted = '='
+stashed = '≡'
+
+[nodejs]
+format = '$version '
+style = 'fg:ink bg:peach bold'
+
+[python]
+format = '$version '
+style = 'fg:ink bg:lemon bold'
+
+[time]
+format = '$time '
+style = 'fg:ink bg:sky bold'
+time_format = '%H:%M'
+disabled = false
+
+[character]
+success_symbol = '[❯](bold fg:ink bg:pink)'
+error_symbol = '[❯](bold fg:ink bg:pink)'
+vimcmd_symbol = '[❮](bold fg:ink bg:lilac)'
+vimcmd_replace_one_symbol = '[❮](bold fg:ink bg:lemon)'
+vimcmd_replace_symbol = '[❮](bold fg:ink bg:lemon)'
+vimcmd_visual_symbol = '[❮](bold fg:ink bg:pink)'
+
+[fill]
+symbol = ' '

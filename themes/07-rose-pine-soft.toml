@@ -1,0 +1,75 @@
+"$schema" = 'https://starship.rs/config-schema.json'
+add_newline = false
+palette = 'rosepine'
+
+# 07 — Rosé Pine Soft: pastel two-line with flower & diamond markers
+
+format = '''
+[❀ ](fg:love)[ ](fg:rose)$directory[  ·  ](fg:muted)[ ](fg:gold)$git_branch[ ](fg:gold)$git_status
+[╰─ ](fg:iris)[ ](fg:foam)$nodejs[  ](fg:muted)[ ](fg:foam)$python[  ·  ](fg:muted)[ ](fg:subtle)$time[  ](fg:muted)[❯](bold fg:love) '''
+
+continuation_prompt = '[╰─ ](fg:iris)[❯](bold fg:love) '
+
+[palettes.rosepine]
+base = '#191724'
+surface = '#1f1d2e'
+overlay = '#26233a'
+text = '#e0def4'
+subtle = '#908caa'
+muted = '#6e6a86'
+love = '#eb6f92'
+gold = '#f6c177'
+rose = '#ebbcba'
+pine = '#31748f'
+foam = '#9ccfd8'
+iris = '#c4a7e7'
+
+[directory]
+format = '$path'
+style = 'bold fg:rose'
+truncation_length = 3
+truncate_to_repo = false
+truncation_symbol = '…/'
+home_symbol = '~'
+read_only = ' '
+read_only_style = 'fg:love'
+
+[git_branch]
+format = '$branch'
+style = 'bold fg:gold'
+
+[git_status]
+format = '$all_status$ahead_behind'
+style = 'fg:love'
+ahead = '↑$count'
+behind = '↓$count'
+diverged = '↕↑$ahead_count↓$behind_count'
+untracked = '?'
+modified = '!'
+staged = '+'
+renamed = '»'
+deleted = '✘'
+conflicted = '='
+stashed = '≡'
+
+[nodejs]
+format = '$version'
+style = 'fg:foam'
+
+[python]
+format = '$version'
+style = 'fg:foam'
+
+[time]
+format = '$time'
+style = 'fg:subtle'
+time_format = '%H:%M'
+disabled = false
+
+[character]
+success_symbol = '[❯](bold fg:love)'
+error_symbol = '[❯](bold fg:love)'
+vimcmd_symbol = '[❮](bold fg:iris)'
+vimcmd_replace_one_symbol = '[❮](bold fg:gold)'
+vimcmd_replace_symbol = '[❮](bold fg:gold)'
+vimcmd_visual_symbol = '[❮](bold fg:love)'

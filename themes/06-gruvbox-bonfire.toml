@@ -1,0 +1,76 @@
+"$schema" = 'https://starship.rs/config-schema.json'
+add_newline = false
+palette = 'gruvbox'
+
+# 06 — Gruvbox Bonfire: warm retro square blocks with colored left bars
+
+format = '''
+[▌](fg:orange)$directory[▌](fg:yellow)$git_branch$git_status[▌](fg:aqua)$time
+[▌](fg:green)$nodejs[▌](fg:blue)$python[▌](fg:purple)[❯](bold fg:yellow) '''
+
+continuation_prompt = '[▌](fg:purple)[❯](bold fg:yellow) '
+
+[palettes.gruvbox]
+bg = '#282828'
+panel = '#3c3836'
+overlay = '#504945'
+text = '#ebdbb2'
+subtext = '#d5c4a1'
+dim = '#928374'
+yellow = '#fabd2f'
+orange = '#fe8019'
+red = '#fb4934'
+green = '#b8bb26'
+aqua = '#8ec07c'
+blue = '#83a598'
+purple = '#d3869b'
+
+[directory]
+format = '[  $path ]($style)'
+style = 'fg:text bg:panel bold'
+truncation_length = 3
+truncate_to_repo = false
+truncation_symbol = '…/'
+home_symbol = '~'
+read_only = ' '
+read_only_style = 'fg:red bg:panel bold'
+
+[git_branch]
+format = '[  $branch ]($style)'
+style = 'fg:yellow bg:panel bold'
+
+[git_status]
+format = '([$all_status$ahead_behind ]($style))'
+style = 'fg:red bg:panel bold'
+ahead = '↑$count'
+behind = '↓$count'
+diverged = '↕↑$ahead_count↓$behind_count'
+untracked = '?'
+modified = '!'
+staged = '+'
+renamed = '»'
+deleted = '✘'
+conflicted = '='
+stashed = '≡'
+
+[time]
+format = '[  $time ]($style)'
+style = 'fg:text bg:panel bold'
+time_format = '%H:%M'
+disabled = false
+
+[nodejs]
+format = '[  $version ]($style)'
+style = 'fg:green bg:panel bold'
+
+[python]
+format = '[  $version ]($style)'
+style = 'fg:blue bg:panel bold'
+
+[character]
+success_symbol = '[❯](bold fg:yellow)'
+error_symbol = '[❯](bold fg:red)'
+vimcmd_symbol = '[❮](bold fg:aqua)'
+vimcmd_replace_one_symbol = '[❮](bold fg:yellow)'
+vimcmd_replace_symbol = '[❮](bold fg:yellow)'
+vimcmd_visual_symbol = '[❮](bold fg:red)'

@@ -1,0 +1,76 @@
+"$schema" = 'https://starship.rs/config-schema.json'
+add_newline = false
+palette = 'nord'
+
+# 05 — Nord Calm: single-line arctic minimalism with dot separators
+
+format = '''
+[ ](fg:frost)$directory[  ·  ](fg:dim)$git_branch$git_status[  ·  ](fg:dim)[ ](fg:green)$nodejs[  ](fg:dim)[ ](fg:yellow)$python[  ·  ](fg:dim)[ ](fg:subtle)$time[  ](fg:dim)[❯](bold fg:frost) '''
+
+continuation_prompt = '[· ](fg:dim)[❯](bold fg:frost) '
+
+[palettes.nord]
+ink = '#2e3440'
+panel = '#3b4252'
+overlay = '#434c5e'
+dim = '#4c566a'
+faint = '#616e88'
+subtle = '#d8dee9'
+snow = '#eceff4'
+frost = '#88c0d0'
+ice = '#8fbcbb'
+red = '#bf616a'
+green = '#a3be8c'
+yellow = '#ebcb8b'
+orange = '#d08770'
+purple = '#b48ead'
+
+[directory]
+format = '$path'
+style = 'bold fg:snow'
+truncation_length = 3
+truncate_to_repo = false
+truncation_symbol = '…/'
+home_symbol = '~'
+read_only = ' '
+read_only_style = 'fg:red'
+
+[git_branch]
+format = ' $branch'
+style = 'fg:frost'
+
+[git_status]
+format = ' $all_status$ahead_behind'
+style = 'fg:red'
+ahead = '↑$count'
+behind = '↓$count'
+diverged = '↕↑$ahead_count↓$behind_count'
+untracked = '?'
+modified = '!'
+staged = '+'
+renamed = '»'
+deleted = '✘'
+conflicted = '='
+stashed = '≡'
+
+[nodejs]
+format = '$version'
+style = 'fg:green'
+
+[python]
+format = '$version'
+style = 'fg:yellow'
+
+[time]
+format = '$time'
+style = 'fg:subtle'
+time_format = '%H:%M'
+disabled = false
+
+[character]
+success_symbol = '[❯](bold fg:frost)'
+error_symbol = '[❯](bold fg:red)'
+vimcmd_symbol = '[❮](bold fg:ice)'
+vimcmd_replace_one_symbol = '[❮](bold fg:yellow)'
+vimcmd_replace_symbol = '[❮](bold fg:yellow)'
+vimcmd_visual_symbol = '[❮](bold fg:red)'

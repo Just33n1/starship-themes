@@ -1,0 +1,74 @@
+"$schema" = 'https://starship.rs/config-schema.json'
+add_newline = false
+palette = 'crt'
+
+# 03 — Amber CRT: retro one-line user@host : path, no pills, amber & green
+
+format = '''
+$username[@](fg:dim)$hostname[  ](fg:dim)$directory[  ](fg:dim)$git_branch$git_status[  ](fg:dim)$time
+$character'''
+
+continuation_prompt = '[> ](fg:amber)'
+
+[palettes.crt]
+ink = '#0c0c0c'
+amber = '#fd971f'
+green = '#98e024'
+yellow = '#e0d561'
+red = '#f4005f'
+dim = '#6e6a5e'
+text = '#d9d9d9'
+
+[username]
+format = '[$user]($style)'
+style = 'bold fg:amber'
+show_always = true
+
+[hostname]
+format = '[$hostname]($style)'
+style = 'bold fg:amber'
+ssh_only = false
+trim_at = 's-MacBook'
+
+[directory]
+format = '[$path]($style)'
+style = 'bold fg:green'
+truncation_length = 3
+truncate_to_repo = false
+truncation_symbol = '…/'
+home_symbol = '~'
+read_only = ' '
+read_only_style = 'fg:red'
+
+[git_branch]
+format = '($branch)'
+style = 'fg:red'
+symbol = ''
+
+[git_status]
+format = '[ $all_status$ahead_behind]($style)'
+style = 'fg:yellow'
+ahead = '↑$count'
+behind = '↓$count'
+diverged = '↕↑$ahead_count↓$behind_count'
+untracked = '?'
+modified = '!'
+staged = '+'
+renamed = '»'
+deleted = '✘'
+conflicted = '='
+stashed = '≡'
+
+[time]
+format = '[$time]($style)'
+style = 'fg:dim'
+time_format = '%H:%M'
+disabled = false
+
+[character]
+success_symbol = '[>](bold fg:amber)'
+error_symbol = '[>](bold fg:red)'
+vimcmd_symbol = '[%](bold fg:green)'
+vimcmd_replace_one_symbol = '[%](bold fg:yellow)'
+vimcmd_replace_symbol = '[%](bold fg:yellow)'
+vimcmd_visual_symbol = '[%](bold fg:red)'
